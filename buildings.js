@@ -1,4 +1,4 @@
-// Removes the sample data and connects Buildings, Units, Tenants and Leases to Supabase
+// Removes the sample data and connects Buildings, Units, Tenants, Leases and Payments to Supabase
 (() => {
   // Add Units to the sidebar
   menu['Buildings & units'].push('Units');
@@ -7,6 +7,13 @@
   const leaseHead = ['Tenant', 'Unit', 'Start', 'End', 'Rent (ETB)'];
   data.Leases = [leaseHead];
   let unitList = [], tenantList = [], leaseList = [];
+  const paymentHead = ['Tenant', 'Unit', 'Date paid', 'Amount (ETB)', 'Method'];
+  data['Rent Collection'] = [paymentHead];
+  let collected = 0;
+  const leaseInfo = (lease) => ({
+    tenant: tenantList.find((x) => x.id === lease?.tenant_id)?.full_name || '',
+    unit: unitList.find((x) => x.id === lease?.unit_id)?.label || ''
+  });
 
   const safe = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,7 +40,7 @@
     if (page === 'Dashboard') {
       const units = buildings.reduce((n, b) => n + (b.count), 0);
       $('#content').innerHTML =
-        `<div class="stats"><div>Buildings<b>${buildings.length}</b></div><div>Units<b>${units}</b></div></div>`;
+        `<div class="stats"><div>Buildings<b>${buildings.length}</b></div><div>Units<b>${units}</b></div><div>Rent collected<b>ETB ${collected.toLocaleString('en-US')}</b></div></div>`;
     }
     if (page === 'Units') {
       const options = buildings.map((b) =>
@@ -74,6 +81,23 @@
         ${ready ? '' : '<p>Add a unit and a tenant first.</p>'}
         <div class="table">${table(data.Leases)}</div>`;
     }
+    if (page === 'Rent Collection') {
+      const options = leaseList.map((x) => {
+        const info = leaseInfo(x);
+        return `<option value="${safe(x.id)}">${safe(info.tenant)} (${safe(info.unit)})</option>`;
+      }).join('');
+      const today = new Date().toLocaleDateString('en-CA');
+      $('#content').innerHTML = `
+        <form class="tabs" id="add-payment">
+          <label>Lease<select name="lease" required>${options}</select></label>
+          <label>Amount (ETB)<input name="amount" type="number" min="0.01" step="0.01" required></label>
+          <label>Date paid<input name="date" type="date" value="${today}" required></label>
+          <label>Method<select name="method"><option>Cash</option><option>Bank transfer</option><option>Telebirr</option><option>CBE Birr</option></select></label>
+          <button class="btn blue" ${leaseList.length ? '' : 'disabled'}>Record payment</button>
+        </form>
+        ${leaseList.length ? '' : '<p>Add a lease first.</p>'}
+        <div class="table">${table(data['Rent Collection'])}</div>`;
+    }
     if (page === 'Buildings') {
       $('#content').innerHTML = `
         <form class="tabs" id="add-building">
@@ -86,14 +110,15 @@
   }
 
   async function load() {
-    const [c, b, u, t, l] = await Promise.all([
+    const [c, b, u, t, l, p] = await Promise.all([
       db.from('companies').select('name').single(),
       db.from('buildings').select('id, name, floors').order('name'),
       db.from('units').select('id, building_id, unit_number').order('unit_number'),
       db.from('tenants').select('id, full_name, phone').order('full_name'),
-      db.from('leases').select('unit_id, tenant_id, start_date, end_date, monthly_rent').order('start_date')
+      db.from('leases').select('id, unit_id, tenant_id, start_date, end_date, monthly_rent').order('start_date'),
+      db.from('payments').select('lease_id, amount, paid_on, method').order('paid_on', { ascending: false })
     ]);
-    const error = c.error || b.error || u.error || t.error || l.error;
+    const error = c.error || b.error || u.error || t.error || l.error || p.error;
     problem = error ? 'Could not load data: ' + error.message : '';
     company = c.data?.name || '';
     const units = u.data || [];
@@ -111,6 +136,13 @@
       safe(tenantList.find((y) => y.id === x.tenant_id)?.full_name),
       safe(unitList.find((y) => y.id === x.unit_id)?.label),
       x.start_date, x.end_date || 'Open', Number(x.monthly_rent).toLocaleString('en-US')])];
+    const payments = p.data || [];
+    collected = payments.reduce((sum, x) => sum + Number(x.amount), 0);
+    data['Rent Collection'] = [paymentHead, ...payments.map((x) => {
+      const info = leaseInfo(leaseList.find((y) => y.id === x.lease_id));
+      return [safe(info.tenant), safe(info.unit), x.paid_on,
+        Number(x.amount).toLocaleString('en-US'), safe(x.method)];
+    })];
     F.House = ['All Houses', ...units.map((unit) => safe(unit.unit_number))];
     data.Buildings = [headers.Buildings[0], ...buildings.map((x) =>
       [safe(x.name), x.floors ?? '', x.count, 0])];
@@ -145,6 +177,19 @@
 
   $('#content').addEventListener('submit', async (e) => {
     const form = e.target;
+    if (form.id === 'add-payment') {
+      e.preventDefault();
+      const f = form.elements;
+      form.querySelector('button').disabled = true;
+      const { error } = await db.from('payments').insert({ lease_id: f.lease.value,
+        amount: Number(f.amount.value), paid_on: f.date.value, method: f.method.value });
+      if (error) {
+        $('#sub').textContent = 'Could not save: ' + error.message;
+        form.querySelector('button').disabled = false;
+        return;
+      }
+      return load();
+    }
     if (form.id === 'add-lease') {
       e.preventDefault();
       return addLease(form);
