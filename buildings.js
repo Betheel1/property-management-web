@@ -1,8 +1,9 @@
-// Removes the sample data and connects Buildings and Units to Supabase
+// Removes the sample data and connects Buildings, Units and Tenants to Supabase
 (() => {
   // Add Units to the sidebar
   menu['Buildings & units'].push('Units');
   data.Units = [['Building', 'Unit']];
+  data.Tenants = [['Name', 'Phone']];
 
   const safe = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,6 +44,15 @@
         ${buildings.length ? '' : '<p>Add a building first.</p>'}
         <div class="table">${table(data.Units)}</div>`;
     }
+    if (page === 'Tenants') {
+      $('#content').innerHTML = `
+        <form class="tabs" id="add-tenant">
+          <input name="name" placeholder="Tenant full name" aria-label="Tenant full name" required style="width:240px">
+          <input name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" style="width:200px">
+          <button class="btn blue">Add tenant</button>
+        </form>
+        <div class="table">${table(data.Tenants)}</div>`;
+    }
     if (page === 'Buildings') {
       $('#content').innerHTML = `
         <form class="tabs" id="add-building">
@@ -55,12 +65,13 @@
   }
 
   async function load() {
-    const [c, b, u] = await Promise.all([
+    const [c, b, u, t] = await Promise.all([
       db.from('companies').select('name').single(),
       db.from('buildings').select('id, name, floors').order('name'),
-      db.from('units').select('building_id, unit_number').order('unit_number')
+      db.from('units').select('building_id, unit_number').order('unit_number'),
+      db.from('tenants').select('full_name, phone').order('full_name')
     ]);
-    const error = c.error || b.error || u.error;
+    const error = c.error || b.error || u.error || t.error;
     problem = error ? 'Could not load data: ' + error.message : '';
     company = c.data?.name || '';
     const units = u.data || [];
@@ -68,6 +79,8 @@
       ({ ...x, count: units.filter((unit) => unit.building_id === x.id).length }));
     data.Units = [['Building', 'Unit'], ...units.map((unit) =>
       [safe(buildings.find((x) => x.id === unit.building_id)?.name), safe(unit.unit_number)])];
+    data.Tenants = [['Name', 'Phone'], ...(t.data || []).map((x) =>
+      [safe(x.full_name), safe(x.phone)])];
     F.House = ['All Houses', ...units.map((unit) => safe(unit.unit_number))];
     data.Buildings = [headers.Buildings[0], ...buildings.map((x) =>
       [safe(x.name), x.floors ?? '', x.count, 0])];
@@ -78,18 +91,24 @@
 
   $('#content').addEventListener('submit', async (e) => {
     const form = e.target;
-    if (!['add-building', 'add-unit'].includes(form.id)) return;
+    if (!['add-building', 'add-unit', 'add-tenant'].includes(form.id)) return;
     e.preventDefault();
     const isUnit = form.id === 'add-unit';
     const text = form.elements[isUnit ? 'unit' : 'name'].value.trim();
     if (!text) return;
     if (isUnit) lastBuilding = form.elements.building.value;
     form.querySelector('button').disabled = true;
-    const { error } = isUnit
-      ? await db.from('units').insert({ building_id: lastBuilding, unit_number: text })
-      : await db.from('buildings').insert({ name: text, floors: Number(form.elements.floors.value) });
+    let request;
+    if (isUnit) {
+      request = db.from('units').insert({ building_id: lastBuilding, unit_number: text });
+    } else if (form.id === 'add-tenant') {
+      request = db.from('tenants').insert({ full_name: text, phone: form.elements.phone.value.trim() });
+    } else {
+      request = db.from('buildings').insert({ name: text, floors: Number(form.elements.floors.value) });
+    }
+    const { error } = await request;
     if (error) {
-      $('#sub').textContent = error.code === '23505'
+      $('#sub').textContent = isUnit && error.code === '23505'
         ? 'That building already has this unit number.'
         : 'Could not save: ' + error.message;
       form.querySelector('button').disabled = false;
