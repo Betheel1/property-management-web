@@ -1,0 +1,64 @@
+:root {
+  --navy: #102A43; --royal: #173B63; --white: #FFFFFF; --gold: #D6B66B;
+  --pale-gold: #E8D9B5; --grey: #F5F6F8; --text: #465568; --border: #D5D9DF;
+  --green: #3F6B52; --red: #9B3D3D; --neutral: #5F6670;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grey); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+a { color: var(--royal); }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+/* Layout and sidebar */
+.app { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; flex-shrink: 0; background: var(--navy); padding: 20px 12px; transition: width .2s; }
+.sidebar a, .sidebar button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 10px 14px; color: var(--white); background: none; border: 0; border-left: 4px solid transparent; font: inherit; text-decoration: none; cursor: pointer; }
+.sidebar a:hover, .sidebar button:hover { background: var(--royal); }
+.sidebar a[aria-current="page"] { border-left-color: var(--gold); background: var(--royal); }
+.sidebar :focus-visible { outline-color: var(--gold); }
+.sidebar.collapsed { width: 76px; }
+.sidebar.collapsed .label { display: none; }
+.content { flex: 1; min-width: 0; padding: 32px; }
+
+/* Cards */
+.card { background: var(--white); border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(16, 42, 67, .08); }
+
+/* Buttons */
+.btn { min-height: 44px; padding: 10px 20px; border-radius: 8px; border: 2px solid var(--navy); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s; }
+.btn-primary { background: var(--navy); color: var(--white); }
+.btn-primary:hover { background: #0B1F33; }
+.btn-secondary { background: var(--white); color: var(--navy); }
+.btn-secondary:hover { background: var(--grey); }
+.btn-accent { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.btn-accent:hover { background: #C4A255; border-color: #C4A255; }
+
+/* Inputs and tabs */
+input, select, textarea { width: 100%; padding: 12px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; font: inherit; color: var(--text); }
+input:focus, select:focus, textarea:focus { border-color: var(--navy); }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--navy); }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 16px; font: inherit; color: var(--text); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--navy); font-weight: 700; border-bottom-color: var(--gold); }
+
+/* Status badges */
+.status { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: .875rem; font-weight: 600; color: var(--white); }
+.completed { background: var(--green); }
+.in-progress { background: var(--navy); }
+.pending { background: var(--gold); color: var(--navy); }
+.overdue { background: var(--red); }
+.cancelled { background: var(--neutral); }
+
+@media (max-width: 768px) {
+  .sidebar { width: 76px; }
+  .sidebar .label { display: none; }
+  .content { padding: 16px; }
+}
+.hero {
+    background-image:
+        linear-gradient(rgba(5, 15, 45, 0.35),
+                        rgba(5, 15, 45, 0.35)),
+        url("./images/city.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethio PMS | Dashboard</title>
+<style>
+:root{--blue:#0046c0;--deep:#06105e;--ink:#172033;--mute:#758096;--line:#e4e8f0;--bg:#f6f8fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 "Plus Jakarta Sans","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:16px 12px;z-index:5}
+.logo{font-weight:800;font-size:16px;color:var(--deep)}
+.group{font-size:11px;color:var(--mute);margin:18px 8px 4px;font-weight:700}
+aside a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:#3c465a}
+aside a:hover{background:var(--bg)}
+aside a.on{background:var(--blue);color:#fff}
+.active-property{background:#eaf1ff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:11px;color:var(--mute)}
+.active-property select{width:100%;border:0;background:none;color:var(--blue);font-weight:700;font-size:13px}
+.wrap{margin-left:220px}
+header{display:flex;justify-content:flex-end;gap:10px;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px}
+.btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.soft{background:#eaf1ff;color:var(--blue)}
+.btn.green{background:#eefbf3;color:#13804a}
+#menu{display:none;margin-right:auto}
+main{padding:24px}
+.title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.title p{color:var(--mute)}
+input,select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;width:100%;min-width:0}
+.title input{width:240px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:18px}
+.tabs .btn.on{background:var(--blue);color:#fff}
+h2{font-size:18px;margin:18px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--c,var(--blue));border-radius:12px;padding:14px}
+.card h3{font-size:14px}
+.card>p{font-size:12px;color:var(--mute);margin-bottom:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:11px;font-weight:700;text-transform:uppercase;color:#4b566b}
+label input,label select{margin-top:3px;font-weight:400;text-transform:none}
+.acts{display:flex;gap:6px;margin-top:14px}
+.acts .btn{flex:1;font-size:12px;padding:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--mute)}
+.stats b{display:block;font-size:22px;color:var(--deep)}
+.table{background:#fff;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute)}
+dialog{margin:auto;width:min(720px,94vw);border:0;border-radius:14px;padding:20px}
+dialog::backdrop{background:#06105e99}
+dialog .top{display:flex;justify-content:space-between;margin-bottom:12px}
+@media(max-width:800px){aside{display:none}aside.open{display:block}.wrap{margin-left:0}aside.open~.wrap{margin-left:220px}#menu{display:block}main{padding:16px}.title input{width:100%}}
+@media print{body>aside,.wrap,dialog button{display:none!important}dialog{position:static;width:100%}}
+</style>
+</head>
+<body>
+<aside id="side"></aside>
+<div class="wrap">
+<header>
+  <button class="btn" id="menu">☰</button>
+  <button class="btn" aria-label="Notifications" title="Notifications">🔔</button>
+  <span class="btn"><b>S</b> Super Admin</span>
+  <a class="btn" href="index.html">Log out</a>
+</header>
+<main>
+  <div class="title">
+    <div><h1 id="heading"></h1><p id="sub"></p></div>
+    <input id="search" type="search" aria-label="Search this page" placeholder="Search…">
+  </div>
+  <div id="content"></div>
+</main>
+</div>
+<dialog id="box">
+  <div class="top"><h3 id="boxTitle"></h3><button class="btn" onclick="box.close()">Close</button></div>
+  <div class="table" id="boxBody"></div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const menu = {
+  Main:['Dashboard','Reports'],
+  'Buildings & units':['Buildings'],
+  People:['Tenants','Shareholders'],
+  Operations:['Rent Collection','Utilities','Leases','Lease Renewals','Move-In Processing','Maintenance Costs','Vendors','Complaints']
+};
+
+/* Sample data: replace with data from your backend later */
+const data = {
+ 'Buildings':[['Building','Floors','Units','Occupied'],['Bole Tower','9','36','31'],['Kazanchis Plaza','6','24','20']],
+ 'Tenants':[['Name','Building','Unit','Status'],['Abebe Kebede','Bole Tower','3F-02','Active'],['Sara Tesfaye','Kazanchis Plaza','1F-04','Active']],
+ 'Shareholders':[['Name','Building','Share'],['Dawit Alemu','Bole Tower','60%'],['Hana Girma','Bole Tower','40%']],
+ 'Rent Collection':[['Tenant','Month','Amount (ETB)','Status'],['Abebe Kebede','December','18,000','Paid'],['Sara Tesfaye','December','12,500','Unpaid']],
+ 'Utilities':[['Unit','Type','Amount (ETB)','Status'],['3F-02','Electricity','950','Paid'],['1F-04','Water','320','Unpaid']],
+ 'Leases':[['Tenant','Unit','Start','End'],['Abebe Kebede','3F-02','2026-01-01','2026-12-31'],['Sara Tesfaye','1F-04','2026-04-01','2027-03-31']],
+ 'Lease Renewals':[['Tenant','Unit','Expires','Status'],['Abebe Kebede','3F-02','2026-12-31','Pending']],
+ 'Move-In Processing':[['Applicant','Unit','Move-in date','Step'],['Yonas Bekele','5F-01','2027-01-05','Deposit']],
+ 'Maintenance Costs':[['Request','Unit','Vendor','Cost (ETB)'],['Water leak','3F-02','Addis Plumbing','2,400']],
+ 'Vendors':[['Vendor','Service','Phone'],['Addis Plumbing','Plumbing','0911 000 000']],
+ 'Complaints':[['Tenant','Unit','Issue','Status'],['Sara Tesfaye','1F-04','Noise','Open']]
+};
+
+const F = {
+ 'Date from':'date','Date to':'date',
+ 'Building':['All Buildings','Bole Tower','Kazanchis Plaza'],
+ 'House':['All Houses','3F-02','1F-04'],
+ 'Status':['All Statuses','Paid','Unpaid'],
+ 'Tenant status':['All Tenants','Active','Former'],
+ 'Payment method':['All Methods','Cash','Bank transfer','Telebirr'],
+ 'Bank':['All Banks','CBE','Awash','Dashen'],
+ 'Currency':['Default','ETB','USD'],
+ 'Tenant search':'text'
+};
+const period = ['Date from','Date to','Building'];
+const reports = {
+ 'Financial':['#0046c0',[
+  ['Rent Collection','Payment history and collection summary',[...period,'Status','Payment method','Bank','Currency','Tenant search']],
+  ['Financial Summary','Income, outstanding, paid and unpaid',[...period,'Currency','Payment method','Bank']],
+  ['Bill Deposit','Advance rent and security deposit summary',['Building','House','Tenant status']],
+  ['Income Forecast','Income prediction and growth analysis',['Building','Currency']]]],
+ 'Tenants & Leases':['#7c3aed',[['Tenant Directory','All tenant records',['Building','Tenant status']],['Lease Expiry','Leases ending soon',period]]],
+ 'Properties':['#0f8a6a',[['Occupancy','Occupied and vacant units',['Building']],['Unit List','Units by building',['Building','House']]]],
+ 'Operations':['#d9730d',[['Maintenance','Repair costs and vendors',period],['Utilities','Utility bills and payments',period],['Complaints','Open and resolved complaints',period]]],
+ 'Visitors & Parking':['#0e7490',[['Visitor Log','Visitor entries',period],['Parking','Parking allocation',['Building']]]],
+ 'Admin Only':['#b4232f',[['User Activity','Actions by staff',['Date from','Date to']],['System Audit','Record of changes',['Date from','Date to']]]]
+};
+
+const table = rows => '<table>' + rows.map((r,i) =>
+  '<tr>' + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table>';
+
+const field = n => `<label>${n}${Array.isArray(F[n])
+  ? '<select>' + F[n].map(o => `<option>${o}</option>`).join('') + '</select>'
+  : `<input type="${F[n]}">`}</label>`;
+
+function reportsPage(){
+  let tabs = '<button class="btn on" data-tab="all">All Reports (15)</button>', body = '';
+  for (const [group,[color,list]] of Object.entries(reports)) {
+    tabs += `<button class="btn" data-tab="${group}">${group} (${list.length})</button>`;
+    body += `<section data-group="${group}"><h2>${group}</h2><div class="cards">` + list.map(([name,desc,fields]) =>
+      `<article class="card" style="--c:${color}" data-name="${name}"><h3>${name}</h3><p>${desc}</p>
+      <div class="fields">${fields.map(field).join('')}</div>
+      <div class="acts"><button class="btn soft" data-act="preview">Preview</button><button class="btn green" data-act="excel">Excel</button><button class="btn green" data-act="csv">CSV</button><button class="btn blue" data-act="pdf">PDF</button></div></article>`
+    ).join('') + '</div></section>';
+  }
+  return `<div class="tabs">${tabs}</div>${body}`;
+}
+
+function show(){
+  const page = decodeURIComponent(location.hash.slice(1)) || 'Reports';
+  $('#side').innerHTML = `<div class="logo">Ethio PMS</div>
+    <div class="active-property">Active property<select aria-label="Active property"><option>All Properties</option><option>Bole Tower</option><option>Kazanchis Plaza</option></select></div>` +
+    Object.entries(menu).map(([g,items]) => `<div class="group">${g}</div>` +
+      items.map(p => `<a href="#${encodeURIComponent(p)}" class="${p===page?'on':''}">${p}</a>`).join('')).join('');
+  $('#side').classList.remove('open');
+  $('#heading').textContent = page;
+  $('#search').value = '';
+  $('#sub').textContent = page === 'Reports' ? 'Generate, preview and export property management reports' : 'Sample data';
+  $('#content').innerHTML =
+    page === 'Reports' ? reportsPage() :
+    page === 'Dashboard' ? `<div class="stats"><div>Buildings<b>2</b></div><div>Units occupied<b>51 / 60</b></div><div>Rent collected<b>ETB 18,000</b></div><div>Open complaints<b>1</b></div></div><div class="table">${table(data['Rent Collection'])}</div>` :
+    `<div class="table">${table(data[page] || [['Page not found']])}</div>`;
+}
+
+function sample(name){
+  return data[name] || [['Report','Note'],[name,'Connect your backend to load records']];
+}
+
+function download(name){
+  const csv = sample(name).map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'}));
+  a.download = name + '.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$('#content').addEventListener('click', e => {
+  const tab = e.target.dataset.tab, act = e.target.dataset.act;
+  if (tab) {
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b === e.target));
+    document.querySelectorAll('[data-group]').forEach(s => s.hidden = tab !== 'all' && s.dataset.group !== tab);
+  }
+  if (act) {
+    const name = e.target.closest('.card').dataset.name;
+    if (act === 'csv' || act === 'excel') return download(name);  // Excel opens CSV files
+    $('#boxTitle').textContent = name;
+    $('#boxBody').innerHTML = table(sample(name));
+    $('#box').showModal();
+    if (act === 'pdf') print();   // choose "Save as PDF"
+  }
+});
+
+$('#search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.card, #content tr:not(:first-child)').forEach(el =>
+    el.hidden = !(el.dataset.name || el.textContent).toLowerCase().includes(q));
+});
+$('#menu').addEventListener('click', () => $('#side').classList.toggle('open'));
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>

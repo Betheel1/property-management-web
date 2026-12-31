@@ -1,0 +1,7 @@
+.hero { background: linear-gradient(160deg, #eef3ff 55%, #cfe0ff); }
+article { transition: transform .2s, box-shadow .2s; }
+article:hover { transform: translateY(-4px); box-shadow: 6px 8px 0 var(--navy); }
+.finder { max-width: 520px; }
+.finder input { width: 100%; accent-color: var(--blue); }
+article.match { background: #fff6da; box-shadow: 6px 8px 0 var(--blue); }
+@media (prefers-reduced-motion: reduce) { article { transition: none; } }

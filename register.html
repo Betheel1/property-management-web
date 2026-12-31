@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | Ethio PMS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="forms.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Ethio PMS</a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="index.html#customers">Customers</a><a href="index.html#about">About</a><a href="login.html">Client login</a><a class="button" href="register.html">Get started</a></nav>
+</header>
+<main class="form-page">
+<form><h1>Register your company</h1><p>Already approved? <a href="login.html">Sign in</a></p>
+<fieldset id="step1"><legend>Step 1 of 2: Company details</legend>
+<label for="company">Company name</label><input id="company" type="text" autocomplete="off" required>
+<label for="cemail">Company email <small>(optional)</small></label><input id="cemail" type="email" autocomplete="off">
+<label for="phone">Company phone <small>(optional)</small></label><input id="phone" type="tel" autocomplete="off">
+<label for="address">Company address <small>(optional)</small></label><input id="address" type="text" autocomplete="off">
+<label for="tin">TIN <small>(optional)</small></label><input id="tin" type="text" autocomplete="off">
+<button type="button" class="button" id="next">Continue</button></fieldset>
+<fieldset id="step2" hidden><legend>Step 2 of 2: Admin account</legend>
+<label for="name">Full name</label><input id="name" type="text" autocomplete="off" required>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="off" required>
+<label for="password">Password</label><span class="pw"><input id="password" type="password" autocomplete="new-password" required><button type="button" class="show" aria-controls="password">Show</button></span>
+<button type="button" id="back">Back</button> <button class="button">Submit request</button></fieldset>
+<p>A platform administrator reviews your request. You get an email when it is approved.</p>
+<p class="msg" role="status"></p></form>
+</main>
+<script src="forms.js"></script>
+</body>
+</html>

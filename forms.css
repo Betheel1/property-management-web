@@ -1,0 +1,14 @@
+.form-page { min-height: 90vh; padding: 40px 6%; background: var(--tint); }
+form { max-width: 480px; margin: auto; background: #fff; padding: 32px; border-radius: 16px; border: 2px solid var(--navy); }
+form h1 { font-size: 2rem; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 700; }
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+input:not([type=checkbox]) { width: 100%; padding: 12px; font: inherit; border: 1px solid #667; border-radius: 8px; }
+input:focus-visible { outline: 3px solid #ff9f1c; }
+.pw { display: flex; gap: 8px; }
+.show, #back { min-height: 44px; }
+.check { font-weight: 400; }
+form .button { border: 0; font: inherit; cursor: pointer; margin-top: 20px; }
+.msg { font-weight: 700; }
+.forgot { text-align: right; margin: 8px 0; font-weight: 600; }

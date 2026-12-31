@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client login | Ethio PMS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="forms.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Ethio PMS</a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="index.html#customers">Customers</a><a href="index.html#about">About</a><a href="login.html">Client login</a><a class="button" href="register.html">Get started</a></nav>
+</header>
+<main class="form-page">
+<form id="login-form"><h1>Welcome back</h1><p>Sign in to your company account.</p>
+<label for="company">Company name</label><input id="company" type="text" autocomplete="organization" required>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Password</label><span class="pw"><input id="password" type="password" autocomplete="current-password" required><button type="button" class="show" aria-controls="password">Show</button></span>
+<p class="forgot"><a href="forgot-password.html">Forgot password?</a></p>
+<label class="check"><input type="checkbox"> Remember me</label>
+<button class="button">Sign in</button>
+<p>Managing properties? <a href="register.html">Register your company</a></p>
+<p class="msg" role="status"></p></form>
+</main>
+<script src="forms.js"></script>
+<script>
+document.getElementById('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  location.href = 'dashboard.html';
+});
+</script>
+</body>
+</html>
