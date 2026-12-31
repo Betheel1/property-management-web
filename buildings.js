@@ -1,9 +1,12 @@
-// Removes the sample data and connects Buildings, Units and Tenants to Supabase
+// Removes the sample data and connects Buildings, Units, Tenants and Leases to Supabase
 (() => {
   // Add Units to the sidebar
   menu['Buildings & units'].push('Units');
   data.Units = [['Building', 'Unit']];
   data.Tenants = [['Name', 'Phone']];
+  const leaseHead = ['Tenant', 'Unit', 'Start', 'End', 'Rent (ETB)'];
+  data.Leases = [leaseHead];
+  let unitList = [], tenantList = [], leaseList = [];
 
   const safe = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,6 +56,24 @@
         </form>
         <div class="table">${table(data.Tenants)}</div>`;
     }
+    if (page === 'Leases') {
+      const unitOptions = unitList.map((x) =>
+        `<option value="${safe(x.id)}">${safe(x.label)}</option>`).join('');
+      const tenantOptions = tenantList.map((x) =>
+        `<option value="${safe(x.id)}">${safe(x.full_name)}</option>`).join('');
+      const ready = unitList.length && tenantList.length;
+      $('#content').innerHTML = `
+        <form class="tabs" id="add-lease">
+          <label>Tenant<select name="tenant" required>${tenantOptions}</select></label>
+          <label>Unit<select name="unit" required>${unitOptions}</select></label>
+          <label>Start date<input name="start" type="date" required></label>
+          <label>End date<input name="end" type="date"></label>
+          <label>Monthly rent (ETB)<input name="rent" type="number" min="0" step="0.01" required></label>
+          <button class="btn blue" ${ready ? '' : 'disabled'}>Add lease</button>
+        </form>
+        ${ready ? '' : '<p>Add a unit and a tenant first.</p>'}
+        <div class="table">${table(data.Leases)}</div>`;
+    }
     if (page === 'Buildings') {
       $('#content').innerHTML = `
         <form class="tabs" id="add-building">
@@ -65,13 +86,14 @@
   }
 
   async function load() {
-    const [c, b, u, t] = await Promise.all([
+    const [c, b, u, t, l] = await Promise.all([
       db.from('companies').select('name').single(),
       db.from('buildings').select('id, name, floors').order('name'),
-      db.from('units').select('building_id, unit_number').order('unit_number'),
-      db.from('tenants').select('full_name, phone').order('full_name')
+      db.from('units').select('id, building_id, unit_number').order('unit_number'),
+      db.from('tenants').select('id, full_name, phone').order('full_name'),
+      db.from('leases').select('unit_id, tenant_id, start_date, end_date, monthly_rent').order('start_date')
     ]);
-    const error = c.error || b.error || u.error || t.error;
+    const error = c.error || b.error || u.error || t.error || l.error;
     problem = error ? 'Could not load data: ' + error.message : '';
     company = c.data?.name || '';
     const units = u.data || [];
@@ -81,6 +103,14 @@
       [safe(buildings.find((x) => x.id === unit.building_id)?.name), safe(unit.unit_number)])];
     data.Tenants = [['Name', 'Phone'], ...(t.data || []).map((x) =>
       [safe(x.full_name), safe(x.phone)])];
+    tenantList = t.data || [];
+    leaseList = l.data || [];
+    unitList = units.map((x) => ({ ...x,
+      label: (buildings.find((y) => y.id === x.building_id)?.name || '') + ' – ' + x.unit_number }));
+    data.Leases = [leaseHead, ...leaseList.map((x) => [
+      safe(tenantList.find((y) => y.id === x.tenant_id)?.full_name),
+      safe(unitList.find((y) => y.id === x.unit_id)?.label),
+      x.start_date, x.end_date || 'Open', Number(x.monthly_rent).toLocaleString('en-US')])];
     F.House = ['All Houses', ...units.map((unit) => safe(unit.unit_number))];
     data.Buildings = [headers.Buildings[0], ...buildings.map((x) =>
       [safe(x.name), x.floors ?? '', x.count, 0])];
@@ -89,8 +119,36 @@
     draw();
   }
 
+  async function addLease(form) {
+    const f = form.elements;
+    const lease = { tenant_id: f.tenant.value, unit_id: f.unit.value, start_date: f.start.value,
+      end_date: f.end.value || null, monthly_rent: Number(f.rent.value) };
+    const last = lease.end_date || '9999-12-31';
+    if (last < lease.start_date) {
+      $('#sub').textContent = 'The end date is before the start date.';
+      return;
+    }
+    if (leaseList.some((x) => x.unit_id === lease.unit_id
+        && x.start_date <= last && lease.start_date <= (x.end_date || '9999-12-31'))) {
+      $('#sub').textContent = 'This unit already has a lease for those dates.';
+      return;
+    }
+    form.querySelector('button').disabled = true;
+    const { error } = await db.from('leases').insert(lease);
+    if (error) {
+      $('#sub').textContent = 'Could not save: ' + error.message;
+      form.querySelector('button').disabled = false;
+      return;
+    }
+    await load();
+  }
+
   $('#content').addEventListener('submit', async (e) => {
     const form = e.target;
+    if (form.id === 'add-lease') {
+      e.preventDefault();
+      return addLease(form);
+    }
     if (!['add-building', 'add-unit', 'add-tenant'].includes(form.id)) return;
     e.preventDefault();
     const isUnit = form.id === 'add-unit';
