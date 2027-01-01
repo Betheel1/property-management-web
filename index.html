@@ -3,246 +3,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethio PMS | Property Management System</title>
+<title>Ethio PMS</title>
+<link rel="stylesheet" href="style.css">
 <style>
-:root{--navy:#102A43;--navy-light:#173B63;--gold:#D6B66B;--gold-light:#E8D9B5;--grey:#F5F6F8;--text:#465568;--border:#E6E9ED}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text);line-height:1.7}
-a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #ff9f1c;outline-offset:3px}
-.container{width:min(1160px,90%);margin:auto}
-section{padding:90px 0}
-h1,h2,h3{color:var(--navy);line-height:1.25}
-h2{font-size:clamp(27px,4vw,38px);margin-bottom:16px}
-header{position:sticky;top:0;z-index:10;background:var(--navy)}
-.navbar{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:25px}
-.logo{color:#fff;font-size:23px;font-weight:800}
-.logo span{color:var(--gold)}
-nav{display:flex;align-items:center;gap:27px}
-nav a{color:#E4EAF0;font-size:14px}
-nav a:hover,nav a.active{color:var(--gold)}
-.menu-btn{display:none;background:none;color:#fff;border:1px solid #fff5;border-radius:9px;padding:8px 13px}
-.button,nav a.button{display:inline-block;text-align:center;padding:12px 23px;border-radius:9px;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px}
-.button:hover{background:var(--gold-light)}
-.hero{padding:95px 0;background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.88) 45%,rgba(255,255,255,.15) 100%),url("images/city.jpg") center/cover no-repeat,url("images/city.png") center/cover no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500'%3E%3Crect width='1200' height='500' fill='%23E8D9B5'/%3E%3Cpath fill='%23173B63' d='M620 500V180h70v320zM710 500V250h100v250zM830 500V90h80v410zM930 500V220h90v280zM1040 500V150h70v350zM1120 500V270h80v230z'/%3E%3C/svg%3E") right bottom/cover no-repeat}
-.hero-copy{max-width:580px}
-.kicker{color:var(--navy);text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:14px}
-.hero h1{font-size:clamp(38px,5vw,57px);line-height:1.15;margin-bottom:22px}
-.hero h1 span{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:10px}
-.lead{color:#2F3E52;font-size:17px;margin-bottom:30px}
-.actions{display:flex;flex-wrap:wrap;gap:25px;align-items:center}
-.actions a{color:var(--navy);font-weight:600}
-.hero .actions .button{background:var(--navy);color:#fff}
-.heading{text-align:center;max-width:700px;margin:0 auto 45px}
-.tint{background:var(--grey)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
-.grid.two{grid-template-columns:repeat(2,1fr)}
-article{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;transition:.3s}
-article:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 12px 35px rgba(16,42,67,.08)}
-article h3{font-size:19px;margin-bottom:10px}
-article p{font-size:14px}
-.note{text-align:center;margin-top:35px}
-.plan{display:flex;flex-direction:column}
-.plan ul{list-style:none;margin:18px 0 25px;flex:1}
-.plan li{font-size:13px;padding:7px 0;border-bottom:1px solid var(--border)}
-.featured{border:2px solid var(--gold)}
-article .price{font-size:29px;font-weight:800;color:var(--navy);margin:12px 0}
-.price small{font-size:13px;font-weight:400}
-.testimonials{margin-top:60px}
-.testimonials>h3{text-align:center;font-size:24px;margin-bottom:25px}
-.testimonials article{border-top:4px solid var(--gold)}
-blockquote{color:var(--navy);margin-bottom:18px}
-footer{background:var(--navy);color:#D5DEE7;text-align:center;padding:50px 0 100px}
-footer strong{color:#fff;font-size:24px}
-footer a{color:var(--gold)}
-.helper{position:fixed;right:20px;bottom:20px;z-index:11;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-#tip{width:min(300px,calc(100vw - 40px));background:#fff;border:1px solid var(--gold);border-radius:14px;padding:20px}
-#tip[hidden]{display:none}
-#tip-close{border:0;background:var(--gold);color:var(--navy);border-radius:7px;padding:8px 16px;margin-top:12px}
-#mascot{width:60px;height:60px;border-radius:50%;background:var(--navy);border:2px solid var(--gold)}
-@media(max-width:850px){
-.menu-btn{display:block}
-nav{display:none;position:absolute;top:78px;left:0;width:100%;background:var(--navy);padding:20px 5%;flex-direction:column;align-items:stretch}
-nav.open{display:flex}
-.grid{grid-template-columns:repeat(2,1fr)}
-.hero{background-image:linear-gradient(rgba(255,255,255,.93),rgba(255,255,255,.85)),url("images/city.jpg"),url("images/city.png");background-position:center;background-size:cover}
+:root {
+  --ethio-navy: #070b69;
+  --ethio-blue: #0647c4;
+  --ethio-white: #ffffff;
+  --ethio-light: #f3f5fa;
+  --ethio-line: #dce3f0;
+  --ethio-ink: #101a3a;
+  --ethio-muted: #68738d;
 }
-@media(max-width:560px){.grid,.grid.two{grid-template-columns:1fr}section{padding:65px 0}}
-
-/* FEATURES */
-#features{background:linear-gradient(180deg,#fff,#F7F2E6)}
-#features .grid{counter-reset:card}
-#features article{counter-increment:card;position:relative;overflow:hidden;border-top:4px solid var(--gold);box-shadow:0 10px 30px rgba(16,42,67,.07)}
-#features article::before{content:"";display:block;width:54px;height:54px;margin-bottom:18px;border-radius:14px;background:var(--icon) center/28px no-repeat,var(--navy)}
-#features article::after{content:"0" counter(card);position:absolute;top:16px;right:22px;font-size:38px;font-weight:800;color:var(--gold);opacity:.45}
-#features article:hover{background:var(--navy);transform:translateY(-8px)}
-#features article:hover h3{color:var(--gold)}
-#features article:hover p{color:#fff}
-#features article:hover::before{background-color:var(--navy-light)}
-#features .note{background:#fff;border:1px solid var(--gold);border-radius:40px;padding:14px 24px;color:var(--navy)}
-#features article:nth-child(1){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M4%2021V3h10v18M14%209h6v12M2%2021h20M8%207h2M8%2011h2M8%2015h2%27/%3E%3C/svg%3E")}
-#features article:nth-child(2){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M9%204a4%204%200%201%200%200%208%204%204%200%200%200%200-8M2%2021c0-9%2014-9%2014%200M17%205q5%203%200%207M19%2015q3%202%203%206%27/%3E%3C/svg%3E")}
-#features article:nth-child(3){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M3%206h18v14H3zM3%2010h18M16%2015h2%27/%3E%3C/svg%3E")}
-#features article:nth-child(4){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M14%206a5%205%200%200%200%206%206l-9%209-4-4%209-9a5%205%200%200%200-2-2%205%205%200%200%201%205-3z%27/%3E%3C/svg%3E")}
-#features article:nth-child(5){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M3%203v18h18M8%2017v-5M13%2017V7M18%2017v-8%27/%3E%3C/svg%3E")}
-#features article:nth-child(6){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M4%204h16v13H9l-5%204zM8%209h8M8%2013h5%27/%3E%3C/svg%3E")}
-
-/* PRICING, CUSTOMERS, ABOUT */
-#pricing,#about{background:linear-gradient(180deg,#F7F2E6,#fff)}
-#customers{background:linear-gradient(180deg,#fff,#F7F2E6)}
-:is(#pricing,#customers,#about) article{position:relative;border-top:4px solid var(--gold);box-shadow:0 10px 30px rgba(16,42,67,.07)}
-:is(#pricing,#customers,#about) article:hover{background:var(--navy);transform:translateY(-8px)}
-:is(#pricing,#customers,#about) article:hover :is(h3,strong,.kicker){color:var(--gold)}
-:is(#pricing,#customers,#about) article:hover :is(p,li,blockquote,.price,small){color:#fff}
-:is(#customers,#about) .two article::before{content:"";display:block;width:54px;height:54px;margin-bottom:18px;border-radius:14px;background:var(--icon) center/28px no-repeat,var(--navy)}
-:is(#customers,#about) .two article:hover::before{background-color:var(--navy-light)}
-#pricing .featured{border:2px solid var(--gold);border-top-width:8px;box-shadow:0 18px 40px rgba(214,182,107,.3)}
-#pricing .plan .button:hover{background:var(--gold-light);color:var(--navy)}
-footer{border-top:4px solid var(--gold)}
-#customers .two article:nth-child(1){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M12%204a4%204%200%201%200%200%208%204%204%200%200%200%200-8M4%2021c0-9%2016-9%2016%200%27/%3E%3C/svg%3E")}
-#customers .two article:nth-child(2){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M12%203a9%209%200%201%200%200%2018%209%209%200%200%200%200-18M3%2012h18M12%203c-7%206-7%2012%200%2018%207-6%207-12%200-18%27/%3E%3C/svg%3E")}
-#customers .two article:nth-child(3){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M4%2021V3h10v18M14%209h6v12M2%2021h20M8%207h2M8%2011h2%27/%3E%3C/svg%3E")}
-#customers .two article:nth-child(4){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M9%204a4%204%200%201%200%200%208%204%204%200%200%200%200-8M2%2021c0-9%2014-9%2014%200M17%205q5%203%200%207M19%2015q3%202%203%206%27/%3E%3C/svg%3E")}
-#about .two article:nth-child(1){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M12%2022s7-7%207-13a7%207%200%200%200-14%200c0%206%207%2013%207%2013zM12%207v4M10%209h4%27/%3E%3C/svg%3E")}
-#about .two article:nth-child(2){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M2%2012q10-14%2020%200-10%2014-20%200zM12%209a3%203%200%201%200%200%206%203%203%200%200%200%200-6%27/%3E%3C/svg%3E")}
-#about .two article:nth-child(3){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M12%203l8%203v6c0%205-8%209-8%209s-8-4-8-9V6zM8%2012l3%203%205-6%27/%3E%3C/svg%3E")}
-#about .two article:nth-child(4){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6B66B%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M3%2017l6-6%204%204%208-8M15%207h6v6%27/%3E%3C/svg%3E")}
-
-/* CUSTOMER ROLES */
-.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}
-.roles button{background:#fff;color:var(--navy);border:1px solid var(--gold);border-radius:30px;padding:10px 20px;font-weight:600}
-.roles button[aria-selected="true"]{background:var(--navy);color:var(--gold)}
-.panel{max-width:720px;margin:auto;background:#fff;border-top:4px solid var(--gold);border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(16,42,67,.07)}
-.panel .sub{font-weight:600;margin-bottom:12px}
-.panel ul{list-style:none;margin:18px 0}
-.panel li{padding:9px 0;border-bottom:1px solid var(--border)}
-.panel li::before{content:"✓";color:var(--navy);font-weight:800;margin-right:10px}
-.changes{margin-top:70px;text-align:center}
-.changes h3{font-size:28px}
-.changes h3 span{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:8px}
-.changes>p{margin:14px 0 30px}
-.row{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:24px;align-items:center;text-align:left;background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:14px;box-shadow:0 6px 20px rgba(16,42,67,.06)}
-.row h4{color:var(--navy)}
-.row p{font-size:14px}
-.row small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-.row .after{border-left:3px solid var(--gold);padding-left:16px;color:var(--navy)}
-@media(max-width:700px){.row{grid-template-columns:1fr;gap:12px}}
+html { scroll-behavior: smooth; }
+body { color: var(--ethio-ink); background: var(--ethio-white); }
+header { background: var(--ethio-navy); color: var(--ethio-white); }
+header .logo {
+  color: var(--ethio-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+header .logo::before {
+  content: "⌂";
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  color: var(--ethio-navy);
+  background: var(--ethio-white);
+  font-size: 19px;
+  font-weight: 800;
+}
+header nav a { color: var(--ethio-white); }
+header nav a:hover,
+header nav a:focus-visible { color: #dbe6ff; }
+.button, a.button, button.button {
+  background: var(--ethio-blue);
+  color: var(--ethio-white);
+  border-color: var(--ethio-blue);
+}
+.button:hover, a.button:hover, button.button:hover {
+  background: var(--ethio-navy);
+  border-color: var(--ethio-navy);
+}
+.hero {
+  background: linear-gradient(115deg, var(--ethio-white) 0%, #eaf0ff 55%, #cbdcff 100%);
+}
+.hero h1, h1, h2, h3 { color: var(--ethio-navy); }
+.kicker { color: var(--ethio-blue); }
+.lead, section p, footer p { color: var(--ethio-muted); }
+section { background-color: var(--ethio-white); }
+section.tint { background: var(--ethio-light); }
+article, .grid article {
+  background: var(--ethio-white);
+  border-color: var(--ethio-line);
+}
+article.featured { border-color: var(--ethio-blue); }
+.price { color: var(--ethio-navy); }
+a { color: var(--ethio-blue); }
+footer {
+  background: var(--ethio-navy);
+  color: var(--ethio-white);
+}
+footer strong, footer p, footer a { color: var(--ethio-white); }
+#menu-btn {
+  color: var(--ethio-white);
+  border-color: rgba(255,255,255,.55);
+  background: transparent;
+}
+:focus-visible { outline-color: var(--ethio-blue); }
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<header><div class="container navbar">
-<a class="logo" href="#home">Ethio <span>PMS</span></a>
-<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">☰ Menu</button>
-<nav id="nav"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#customers">Customers</a><a href="#about">About</a><a href="login.html">Client login</a><a class="button" href="register.html">Get started</a></nav>
-</div></header>
+<header>
+  <a class="logo" href="#home">Ethio PMS</a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#customers">Customers</a>
+    <a href="#about">About</a>
+    <a href="login.html">Client login</a>
+    <a class="button" href="register.html">Get started</a>
+  </nav>
+</header>
+
 <main>
-<section id="home" class="hero"><div class="container"><div class="hero-copy">
-<p class="kicker">Ethiopian property management</p>
-<h1>Know what every property is <span>earning.</span></h1>
-<p class="lead">Rent, tenants and repairs in one dashboard, made for Birr, VAT and local payments.</p>
-<div class="actions"><a class="button" href="register.html">Get started →</a><a href="#features">Take the tour ↓</a></div>
-</div></div></section>
+<section id="home" class="hero">
+  <div>
+    <p class="kicker">Ethiopian property management</p>
+    <h1>Know what every property is earning.</h1>
+    <p class="lead">Rent, tenants and repairs in one dashboard, made for Birr, VAT and local payments.</p>
+    <p class="actions">
+      <a class="button" href="#pricing">Get started</a>
+      <a href="#features">Take the tour</a>
+    </p>
+  </div>
+  <img src="images/dashboard.png" alt="">
+</section>
 
-<section id="features"><div class="container">
-<div class="heading"><p class="kicker">Powerful features</p><h2>Everything you need to run the portfolio</h2></div>
-<div class="grid">
-<article><h3>Properties &amp; units</h3><p>Buildings, floors, units, amenities and occupancy.</p></article>
-<article><h3>Tenants &amp; leases</h3><p>Tenant records, e-signed leases and renewal dates.</p></article>
-<article><h3>Rent &amp; finances</h3><p>Invoices, 15% VAT, deposits, Telebirr, CBE Birr and ArifPay.</p></article>
-<article><h3>Maintenance</h3><p>Requests, vendors, costs and repair history.</p></article>
-<article><h3>Reports &amp; insight</h3><p>15 reports, exported to Excel, CSV or PDF.</p></article>
-<article><h3>Messages &amp; notices</h3><p>Reminders by SMS, email and in the app.</p></article>
-</div>
-<p class="note">Every plan: role-based access, owner and tenant portals, 15% VAT, email and GeezSMS, automatic backups.</p>
-</div></section>
+<section id="features">
+  <h2>Everything you need to run the portfolio</h2>
+  <div class="grid">
+    <article><h3>Properties &amp; units</h3><p>Buildings, floors, units, amenities and occupancy.</p></article>
+    <article><h3>Tenants &amp; leases</h3><p>Tenant records, e-signed leases and renewal dates.</p></article>
+    <article><h3>Rent &amp; finances</h3><p>Invoices, 15% VAT, deposits, Telebirr, CBE Birr and ArifPay.</p></article>
+    <article><h3>Maintenance</h3><p>Requests, vendors, costs and repair history.</p></article>
+    <article><h3>Reports &amp; insight</h3><p>15 reports, exported to Excel, CSV or PDF.</p></article>
+    <article><h3>Messages &amp; notices</h3><p>Reminders by SMS, email and in the app.</p></article>
+  </div>
+  <p>Every plan: role-based access, owner and tenant portals, 15% VAT, email and GeezSMS, automatic backups.</p>
+</section>
 
-<section id="pricing" class="tint"><div class="container">
-<div class="heading"><p class="kicker">Simple pricing</p><h2>One flat monthly price</h2><p>No setup fees and no percentage of rent.</p></div>
-<div class="grid">
-<article class="plan"><h3>Basic</h3><p>1 building</p><p class="price">ETB 8,166 <small>/ month</small></p><ul><li>✓ Email and SMS rent reminders</li><li>✓ Occupancy, rent and unpaid reports</li></ul><a class="button" href="register.html">Get started</a></article>
-<article class="plan featured"><p class="kicker">Most popular</p><h3>Professional</h3><p>2–3 buildings</p><p class="price">ETB 11,999 <small>/ month</small></p><ul><li>✓ Everything in Basic</li><li>✓ Non-payment and default management</li><li>✓ Move-in, move-out and visitors</li><li>✓ Unlimited staff accounts</li><li>✓ 1-year warranty and free hosting</li></ul><a class="button" href="register.html">Choose Professional</a></article>
-<article class="plan"><h3>Premium</h3><p>3–10 buildings</p><p class="price">ETB 20,666 <small>/ month</small></p><ul><li>✓ Everything in Professional</li><li>✓ Dashboard across buildings</li><li>✓ Telebirr and payment gateway</li><li>✓ Committee and fund contributions</li><li>✓ Custom reports and data entry</li></ul><a class="button" href="#contact">Contact sales</a></article>
-</div>
-</div></section>
+<section id="pricing" class="tint">
+  <h2>One flat monthly price</h2>
+  <p>No setup fees and no percentage of rent.</p>
+  <div class="grid">
+    <article>
+      <h3>Basic</h3>
+      <p>1 building</p>
+      <p class="price">ETB 8,166 <small>/ month</small></p>
+      <ul>
+        <li>Email and SMS rent reminders</li>
+        <li>Occupancy, rent and unpaid reports</li>
+      </ul>
+      <a class="button" href="register.html">Get started</a>
+    </article>
 
-<section id="customers"><div class="container">
-<div class="heading"><p class="kicker">Who we serve</p><h2>Built for the people who keep property moving</h2></div>
-<div class="roles" role="tablist" aria-label="Choose your role"><button type="button" role="tab" id="tab0" aria-controls="role0" aria-selected="true">Owners</button><button type="button" role="tab" id="tab1" aria-controls="role1" aria-selected="false">Diaspora investors</button><button type="button" role="tab" id="tab2" aria-controls="role2" aria-selected="false">Management companies</button><button type="button" role="tab" id="tab3" aria-controls="role3" aria-selected="false">Committees &amp; developers</button></div>
-<div class="panel" role="tabpanel" id="role0" aria-labelledby="tab0"><h3>Owners</h3><p class="sub">Clarity without chasing the manager</p><p>See the portfolio, approve the decisions that need you, and receive a clear monthly statement without chasing the manager.</p><ul><li>Portfolio, occupancy &amp; rent at a glance</li><li>Approvals routed to you with a record</li><li>Monthly owner statements &amp; net payout</li></ul><p class="mods">Most-used modules: <strong>Reports · Finances</strong></p></div><div class="panel" role="tabpanel" id="role1" aria-labelledby="tab1" hidden><h3>Diaspora investors</h3><p class="sub">Your building, from any time zone</p><p>Follow occupancy, rent, repairs, and approvals from another time zone. The record stays in one place, even when you cannot be there.</p><ul><li>Rent, repairs &amp; occupancy from anywhere</li><li>Approvals and history in one record</li><li>Statements ready to export as PDF</li></ul><p class="mods">Most-used modules: <strong>Reports · Maintenance</strong></p></div><div class="panel" role="tabpanel" id="role2" aria-labelledby="tab2" hidden><h3>Management companies</h3><p class="sub">Many buildings, one process</p><p>Run multiple buildings and teams from one workspace, with roles, permissions, and a consistent operating process.</p><ul><li>Multiple buildings in one workspace</li><li>Roles &amp; permissions for every staff member</li><li>One rent, repair &amp; reporting process</li></ul><p class="mods">Most-used modules: <strong>Buildings · Maintenance</strong></p></div><div class="panel" role="tabpanel" id="role3" aria-labelledby="tab3" hidden><h3>Committees &amp; developers</h3><p class="sub">A record everyone can trust</p><p>Coordinate owners, service charges, shared facilities, and approvals with a record everyone can see.</p><ul><li>Service charges &amp; fund contributions</li><li>Shared facilities &amp; building rules</li><li>Approval records everyone can see</li></ul><p class="mods">Most-used modules: <strong>Finances · Messages</strong></p></div>
-<div class="changes"><h3>Less administration. <span>More confidence.</span></h3>
-<p>The same three headaches come up with every customer. Here is what they turn into.</p><div class="row"><h4>Rent stops being a chase</h4><p><small>Before</small>Reminders, bank slips, and follow-up calls across several threads.</p><p class="after"><small>With Ethio PMS</small>Invoices, reminders, and payment status linked to the tenant and unit.</p></div><div class="row"><h4>Repairs stop disappearing</h4><p><small>Before</small>A request is forwarded, a vendor is called, and the details live in someone’s memory.</p><p class="after"><small>With Ethio PMS</small>Priority, vendor, cost, proof, and resolution kept with the request.</p></div><div class="row"><h4>Reporting stops being a scramble</h4><p><small>Before</small>Month-end means rebuilding the same spreadsheet from different sources.</p><p class="after"><small>With Ethio PMS</small>Rent, occupancy, VAT, maintenance, and owner statements generated from one record.</p></div></div>
-<div class="testimonials"><h3>What our clients say</h3><div class="grid">
-<article><blockquote>“[Real quote from a property owner]”</blockquote><p><strong>[Name]</strong><br>[Role, company]</p></article>
-<article><blockquote>“[Real quote from a property manager]”</blockquote><p><strong>[Name]</strong><br>[Role, company]</p></article>
-<article><blockquote>“[Real quote from a diaspora investor]”</blockquote><p><strong>[Name]</strong><br>[Role, city]</p></article>
-</div></div>
-</div></section>
+    <article class="featured">
+      <p class="kicker">Most popular</p>
+      <h3>Professional</h3>
+      <p>2–3 buildings</p>
+      <p class="price">ETB 11,999 <small>/ month</small></p>
+      <ul>
+        <li>Everything in Basic</li>
+        <li>Non-payment and default management</li>
+        <li>Move-in, move-out and visitors</li>
+        <li>Unlimited staff accounts</li>
+        <li>1-year warranty and free hosting</li>
+      </ul>
+      <a class="button" href="register.html">Choose Professional</a>
+    </article>
 
-<section id="about" class="tint"><div class="container">
-<div class="heading"><p class="kicker">About Ethio PMS</p><h2>Property management should feel lighter</h2><p>Built in Addis Ababa to replace scattered notebooks, chats and spreadsheets.</p></div>
-<div class="grid two">
-<article><h3>Local by design</h3><p>Ethiopian calendar, Birr, VAT and local payments.</p></article>
-<article><h3>Owner-first clarity</h3><p>Stay informed without visiting every day.</p></article>
-<article><h3>Accountable by default</h3><p>A clear history of every action.</p></article>
-<article><h3>Built to grow</h3><p>Start with one building and expand.</p></article>
-</div>
-</div></section>
+    <article>
+      <h3>Premium</h3>
+      <p>3–10 buildings</p>
+      <p class="price">ETB 20,666 <small>/ month</small></p>
+      <ul>
+        <li>Everything in Professional</li>
+        <li>Dashboard across buildings</li>
+        <li>Telebirr and payment gateway</li>
+        <li>Committee and fund contributions</li>
+        <li>Custom reports and data entry</li>
+      </ul>
+      <a class="button" href="#contact">Contact sales</a>
+    </article>
+  </div>
+</section>
+
+<section id="customers">
+  <h2>Built for the people who keep property moving</h2>
+  <div class="grid two">
+    <article><h3>Owners</h3><p>Portfolio view, approvals and monthly statements.</p></article>
+    <article><h3>Diaspora investors</h3><p>Follow your building from any time zone.</p></article>
+    <article><h3>Management companies</h3><p>Run day-to-day operations in one place.</p></article>
+    <article><h3>Committees &amp; developers</h3><p>A record everyone can trust.</p></article>
+  </div>
+</section>
+
+<section id="about" class="tint">
+  <h2>Property management should feel lighter</h2>
+  <p>Built in Addis Ababa to replace scattered notebooks, chats and spreadsheets.</p>
+  <div class="grid two">
+    <article><h3>Local by design</h3><p>Ethiopian calendar, Birr, VAT and local payments.</p></article>
+    <article><h3>Owner-first clarity</h3><p>Stay informed without visiting every day.</p></article>
+    <article><h3>Accountable by default</h3><p>A clear history of every action.</p></article>
+    <article><h3>Built to grow</h3><p>Start with one building and expand.</p></article>
+  </div>
+</section>
 </main>
 
-<footer id="contact"><div class="container">
-<strong>Ethio PMS</strong>
-<p>Addis Ababa, Ethiopia · <a href="mailto:hello@ethiopms.com">hello@ethiopms.com</a></p>
-<p>© 2026 Ethio PMS. Powered by AIT Technology.</p>
-</div></footer>
+<footer id="contact">
+  <strong>Ethio PMS</strong>
+  <p>Addis Ababa, Ethiopia · <a href="mailto:hello@ethiopms.com">hello@ethiopms.com</a></p>
+  <p>© 2026 Ethio PMS. Powered by AIT Technology.</p>
+</footer>
 
-<div class="helper">
-<div id="tip" hidden><p>Need help? Email us at hello@ethiopms.com.</p><button id="tip-close">Close</button></div>
-<button id="mascot" aria-expanded="false" aria-controls="tip" aria-label="Open help">
-<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D6B66B" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>
-</button>
-</div>
-
-<script>
-const $ = (s) => document.querySelector(s);
-const nav = $('#nav'), menuBtn = $('#menu-btn'), tip = $('#tip'), mascot = $('#mascot');
-
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.textContent = open ? '✕ Close' : '☰ Menu';
-}
-function setHelp(open) {
-  tip.hidden = !open;
-  mascot.setAttribute('aria-expanded', open);
-}
-
-menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click', (e) => { if (e.target.tagName === 'A') setMenu(false); });
-mascot.addEventListener('click', () => setHelp(tip.hidden));
-$('#tip-close').addEventListener('click', () => setHelp(false));
-document.addEventListener('click', (e) => { if (!e.target.closest('.helper')) setHelp(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); setHelp(false); } });
-
-// Highlight the menu link for the section on screen
-const observer = new IntersectionObserver((entries) => {
-  entries.filter((e) => e.isIntersecting).forEach((e) => {
-    document.querySelectorAll('#nav a[href^="#"]').forEach((a) =>
-      a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-  });
-}, { rootMargin: '-30% 0px -60% 0px' });
-document.querySelectorAll('main section').forEach((s) => observer.observe(s));
-
-// Customer role tabs
-const tabs = document.querySelectorAll('.roles button');
-tabs.forEach((tab) => tab.addEventListener('click', () => {
-  tabs.forEach((t) => {
-    t.setAttribute('aria-selected', t === tab);
-    document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
-  });
-}));
-</script>
+<script src="script.js"></script>
 <script src="sections.js"></script>
+<script src="effects.js"></script>
 </body>
 </html>

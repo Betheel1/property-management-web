@@ -1,0 +1,142 @@
+/* Blue and white theme. Load this after all other styles. */
+:root{
+  --navy:#020161; --navy-light:#12127a; --gold:#0047c6; --gold-light:#dbe6ff; --pale:#cfe0ff;
+  --tint:#eef3ff; --grey:#eef3ff; --text:#333a66; --border:#d5def5;
+  --ethio-navy:#020161; --ethio-blue:#0047c6; --ethio-light:#eef3ff; --ethio-ink:#020161;
+  --blue:#0047c6; --deep:#020161; --bg:#f5f8ff;
+}
+header{background:#fff;border-bottom:3px solid var(--navy)}
+header .logo,header .logo span{color:var(--navy)}
+header .logo::before{background:var(--blue);color:#fff}
+header nav a{color:var(--navy)}
+header nav a:hover,header nav a.active,header nav a[aria-current]{color:var(--blue)}
+header .menu-btn,header #menu-btn{color:var(--navy);border:1px solid var(--navy);background:#fff}
+@media(max-width:900px){header nav.open{background:#fff}}
+
+.button,a.button,button.button,header nav a.button,.hero .actions .button{
+  background:var(--blue);color:#fff;border:2px solid var(--navy);border-radius:8px;box-shadow:4px 4px 0 var(--navy)}
+.button:hover,a.button:hover,header nav a.button:hover,#pricing .plan .button:hover{background:var(--navy);color:#fff}
+
+/* Light blue hero with a see-through city picture */
+.hero{background:linear-gradient(90deg,rgba(240,246,255,.95) 0%,rgba(219,232,255,.82) 50%,rgba(130,180,250,.35) 100%),url("images/city.png") center/cover no-repeat,#dbe8ff}
+.hero img{background:transparent;border:0;box-shadow:none}
+
+#features,#pricing,#about,#customers,section.tint{background:#fff}
+#customers,#about,section.tint{background:#eef3ff}
+#pricing .featured{box-shadow:0 18px 40px rgba(0,71,198,.2)}
+
+/* Blue icons in place of the old gold ones */
+#features article::before,:is(#customers,#about) .two article::before{
+  background:var(--blue);-webkit-mask:var(--icon) center/40px no-repeat;mask:var(--icon) center/40px no-repeat}
+#features article:hover::before,:is(#customers,#about) .two article:hover::before{background-color:#fff}
+
+/* Light text on navy backgrounds */
+#features article:hover h3,:is(#pricing,#customers,#about) article:hover :is(h3,strong,.kicker),
+.roles button[aria-selected="true"],.switch button[aria-pressed="true"],.mods-list button[aria-pressed="true"],
+.preview h3,.quick a:hover,footer a,.cta .actions a:not(.button){color:var(--pale)}
+footer strong{color:#fff}
+.quick{background:var(--navy)}
+#mascot svg{stroke:#fff}
+
+/* Dashboard */
+aside a.on,.btn.blue,.tabs .btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.soft,.btn.green,.active-property{background:#eaf1ff;color:var(--blue)}
+.card{border-top-color:var(--blue)}
+
+/* Readable text on blue and navy backgrounds */
+#how .mods-list button[aria-pressed="true"],#why .switch button[aria-pressed="true"]{background:#0047c6;border-color:#0047c6;color:#fff}
+#how .preview h3,#how .preview p,#how .preview li{color:#fff}
+section.cta,section.cta.cta{background:#020161}
+section.cta h2,section.cta p,section.cta .actions a:not(.button){color:#fff}
+.quick a{color:#fff}
+body{background:#fff url("images/square.png") repeat}
+section,section.tint,#home.hero{background:transparent}
+section.cta,section.cta.cta{background:#020161}
+/* Features and Customers: two colors only */
+#features h2,#customers h2{color:#020161}
+#features article,#customers article{background:#fff;border:2px solid #020161;opacity:1}
+#features article :is(h3,p,strong,li),#customers article :is(h3,p,strong,li){color:#020161}
+#features > p,#features .note{color:#020161}
+#features article:is(:hover,:focus-within,:active),#customers article:is(:hover,:focus-within,:active){background:#020161;border-color:#020161}
+#features article:is(:hover,:focus-within,:active) :is(h3,p,strong,li),
+#customers article:is(:hover,:focus-within,:active) :is(h3,p,strong,li){color:#fff}
+/* About section: two colors, interactive cards */
+#about h2{color:#020161;text-align:center}
+#about h2::after{content:"";display:block;width:70px;height:4px;margin:12px auto 0;background:#020161;border-radius:4px;transition:width .3s}
+#about h2:hover::after{width:160px}
+#about > p{color:#020161;text-align:center}
+#about .grid{counter-reset:about}
+#about article{counter-increment:about;background:#fff;border:2px solid #020161;border-radius:16px;padding:32px;box-shadow:6px 6px 0 #020161;transition:transform .25s,box-shadow .25s,background-color .25s}
+#about .two article::before{content:"0" counter(about);display:inline-grid;place-items:center;width:48px;height:48px;margin-bottom:12px;border-radius:12px;background:#020161;color:#fff;font-weight:800;transition:transform .35s}
+#about article :is(h3,p){color:#020161}
+#about article:is(:hover,:focus-within,:active){background:#020161;transform:translateY(-8px);box-shadow:0 16px 30px rgba(2,1,97,.35)}
+#about .two article:is(:hover,:focus-within,:active) :is(h3,p){color:#fff}
+#about .two article:is(:hover,:focus-within,:active)::before{background:#fff;color:#020161;transform:rotate(-8deg) scale(1.1)}
+@media(prefers-reduced-motion:reduce){#about article,#about article::before{transition:none;transform:none!important}}
+/* Clear headings over the background picture */
+body{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url("images/square.png") repeat}
+section:not(.cta) h2{color:#020161;text-shadow:0 0 12px #fff,0 0 4px #fff}
+section:not(.cta) h2::after{content:"";display:block;width:70px;height:4px;margin-top:10px;background:#0047c6;transition:width .3s}
+section:not(.cta) h2:hover::after{width:180px}
+#about h2::after{margin:10px auto 0}
+section:not(.cta) .heading p,#how .heading p{color:#020161}
+
+/* Module buttons and panel */
+#how .mods-list button{background:#fff;color:#020161;border:2px solid #0047c6;transition:transform .2s,box-shadow .2s}
+#how .mods-list button:hover,#how .mods-list button:focus-visible{transform:translateX(10px);box-shadow:-6px 0 0 #020161}
+#how .mods-list button[aria-pressed="true"]{background:#0047c6;color:#fff}
+#how .preview{background:#020161;transition:transform .25s,box-shadow .25s}
+#how .preview:hover{transform:translateY(-6px);box-shadow:10px 10px 0 #0047c6}
+#how .preview li{transition:transform .2s}
+#how .preview li:hover{transform:translateX(8px)}
+
+/* Other boxes */
+.chips span,.faq details,#pricing article{background:#fff;border:2px solid #0047c6;color:#020161;transition:transform .2s,box-shadow .2s}
+.chips span:hover,.faq details:hover,#pricing article:hover{transform:translateY(-5px);box-shadow:6px 6px 0 #020161}
+@media(prefers-reduced-motion:reduce){#how button,#how .preview,#how li,.chips span,.faq details,#pricing article{transition:none;transform:none!important}}
+/* No fade on the background */
+body{background:url("images/square.png") repeat}
+
+/* Center the writing in the "Six connected modules" section */
+#how .heading{text-align:center;max-width:900px;margin:0 auto 40px}
+#how .heading h2::after{margin:10px auto 0}
+#how .explorer{max-width:1100px;margin:0 auto}
+#how .mods-list button{text-align:center}
+#how .preview{text-align:center}
+#how .preview ul{list-style-position:inside;margin-left:0;padding-left:0}
+/* Gentle motion */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes drift{to{background-position:240px 120px}}
+  @keyframes float{50%{transform:translateY(-14px)}}
+  @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(0,71,198,.2)}}
+  @keyframes slide-in{from{opacity:0;transform:translateX(-50px)}}
+  @keyframes grow{from{width:0}}
+
+  body{animation:drift 40s linear infinite alternate}
+  .hero img{animation:float 5s ease-in-out infinite}
+  .hero .button{animation:pulse 2s ease-in-out infinite}
+  .hero .kicker{animation:slide-in .8s both}
+  section:not(.cta) h2::after{animation:grow 1.2s ease-out both}
+  .chips span{animation:float 4s ease-in-out infinite}
+  .chips span:nth-child(even){animation-delay:1s}
+}
+/* Background stays still; only the writing moves */
+body{animation:none;background-position:0 0}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes text-up{from{opacity:0;transform:translateY(30px)}}
+  @keyframes text-float{50%{transform:translateY(-6px)}}
+
+  .hero h1,.hero .lead,.hero .actions{animation:text-up .9s both}
+  .hero .lead{animation-delay:.25s}
+  .hero .actions{animation-delay:.5s}
+  section:not(.cta) h2{animation:text-up .8s both,text-float 4s ease-in-out 1s infinite}
+}
+/* Header logo like the screenshot */
+header .logo{display:inline-flex;align-items:center;gap:16px;color:#020161;font-size:26px;font-weight:800;letter-spacing:-.5px}
+header .logo::before{
+  content:"";flex:none;width:66px;height:66px;border-radius:14px;
+  background:#fff url("images/logo.png") center/42px 42px no-repeat;
+  box-shadow:0 8px 24px rgba(2,1,97,.14);
+}
+header{border-bottom:3px solid #020161}
